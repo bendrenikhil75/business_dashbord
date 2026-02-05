@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Dashboard</title>
+</head>
+<body>
+
+<h2>Business Analytics Dashboard</h2>
+
+<!-- FILTER -->
+<form method="get">
+    <input type="text" name="category" placeholder="Enter category">
+    <button type="submit">Filter</button>
+</form>
+
+<h3>Analytics</h3>
+<p>Total: {{ total }}</p>
+<p>Average: {{ avg }}</p>
+<p>Maximum: {{ max }}</p>
+<p>Minimum: {{ min }}</p>
+
+<h3>Records</h3>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Category</th>
+    <th>Value</th>
+    <th>Date</th>
+    <th>Update</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.category }}</td>
+    <td>{{ r.numeric_value }}</td>
+    <td>{{ r.date }}</td>
+    <td>
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="record_id" value="{{ r.id }}">
+            <input type="number" name="new_value" placeholder="New value" required>
+            <button type="submit">Update</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
